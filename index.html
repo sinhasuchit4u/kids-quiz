@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kids Quiz</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>Kids Quiz</h1>
+        <p>Select a subject and level to start the quiz! Questions are suitable for Class 2 to Class 5 students.</p>
+    </header>
+    <main>
+        <div>
+            <label for="subject">Select Subject:</label>
+            <select id="subject">
+                <option value="9">General Knowledge</option>
+                <option value="18">Science: Computers</option>
+                <option value="17">Science: Gadgets</option>
+                <option value="21">Science: Physics</option>
+                <option value="22">Science: Chemistry</option>
+                <option value="19">Mathematics</option>
+            </select>
+        </div>
+        <div>
+            <label for="level">Select Level:</label>
+            <select id="level">
+                <option value="easy">Easy</option>
+                <option value="medium">Medium</option>
+                <option value="hard">Hard</option>
+            </select>
+        </div>
+        <button id="start-btn">Start Quiz</button>
+        <div id="quiz-container" style="display: none;">
+            <div id="timer">Time Left: <span id="time">30:00</span></div>
+            <h2 id="question"></h2>
+            <ul id="options"></ul>
+            <div>
+                <button id="prev-btn" style="display: none;">Previous</button>
+                <button id="next-btn" style="display: none;">Next</button>
+                <button id="skip-btn" style="display: none;">Skip</button>
+                <button id="submit-btn" style="display: none;">Submit</button>
+            </div>
+        </div>
+        <div id="score-container" style="display: none;">
+            <h2>Your Score: <span id="score"></span></h2>
+        </div>
+    </main>
+    <script src="script.js"></script> <!-- Link to the JavaScript file at the bottom -->
+</body>
+</html>

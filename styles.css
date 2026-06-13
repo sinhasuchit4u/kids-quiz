@@ -1,6 +1,6 @@
 body {
     font-family: 'Arial', sans-serif;
-    background-image: url('https://images.unsplash.com/photo-1551861612-7c6a0124e4c4'); /* Example background */
+    background-image: url('https://images.unsplash.com/photo-1551861612-7c6a0124e4c4');
     background-size: cover;
     background-position: center;
     margin: 0;
@@ -27,7 +27,7 @@ p {
 main {
     max-width: 600px;
     margin: auto;
-    background: rgba(255, 255, 255, 0.8); /* Semi-transparent white */
+    background: rgba(255, 255, 255, 0.8);
     padding: 20px;
     border-radius: 10px;
     box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
@@ -43,17 +43,18 @@ select, button {
     margin-top: 10px;
     border-radius: 5px;
     border: 1px solid #ccc;
+    width: 100%; /* Full width for better mobile compatibility */
 }
 
 button {
-    background-color: #28a745; /* Green button */
+    background-color: #28a745;
     color: white;
     cursor: pointer;
     transition: background-color 0.3s ease;
 }
 
 button:hover {
-    background-color: #218838; /* Darker green on hover */
+    background-color: #218838;
 }
 
 ul {
@@ -64,12 +65,27 @@ ul {
 li {
     margin: 5px 0;
     padding: 10px;
-    background: #f8f9fa; /* Light gray background for options */
+    background: #f8f9fa;
     border-radius: 5px;
     cursor: pointer;
     transition: background 0.3s ease;
 }
 
 li:hover {
-    background: #e2e6ea; /* Darker gray on hover */
+    background: #e2e6ea;
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+    h1 {
+        font-size: 2em;
+    }
+
+    p {
+        font-size: 1em;
+    }
+
+    button, select {
+        font-size: 0.9em;
+    }
 }

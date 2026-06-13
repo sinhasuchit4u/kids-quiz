@@ -9,6 +9,8 @@ const submitButton = document.getElementById('submit-btn');
 const scoreContainer = document.getElementById('score-container');
 const scoreElement = document.getElementById('score');
 const timerElement = document.getElementById('time');
+const attemptedCountElement = document.getElementById('attempted-count');
+const totalCountElement = document.getElementById('total-count');
 
 let questions = [];
 let currentQuestionIndex = 0;
@@ -23,6 +25,8 @@ async function fetchQuestions(subject, level) {
     questions = data.results;
     currentQuestionIndex = 0;
     score = 0;
+    attemptedCountElement.innerText = 0; // Reset attempted count
+    totalCountElement.innerText = questions.length; // Set total count
     quizContainer.style.display = 'block';
     scoreContainer.style.display = 'none';
     startTimer();
@@ -44,7 +48,7 @@ function startTimer() {
 
 function showQuestion() {
     const currentQuestion = questions[currentQuestionIndex];
-    questionElement.innerText = currentQuestion.question;
+    questionElement.innerHTML = currentQuestion.question; // Use innerHTML to handle special characters
     optionsList.innerHTML = '';
 
     const options = [...currentQuestion.incorrect_answers, currentQuestion.correct_answer];
@@ -52,7 +56,7 @@ function showQuestion() {
 
     options.forEach(option => {
         const li = document.createElement('li');
-        li.textContent = option;
+        li.innerHTML = option; // Use innerHTML for options
         li.onclick = () => selectOption(option);
         optionsList.appendChild(li);
     });
@@ -69,6 +73,7 @@ function selectOption(selectedOption) {
     if (selectedOption === currentQuestion.correct_answer) {
         score++;
     }
+    attemptedCountElement.innerText = currentQuestionIndex + 1; // Update attempted count
     nextButton.style.display = 'inline-block';
 }
 
